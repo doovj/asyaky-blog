@@ -6,7 +6,7 @@ const About = () => {
   const [isSelected, setIsSelected] = React.useState<boolean>(false);
   return (
     <>
-      <div id="about" className="h-screen bg-slate-900">
+      <div className="h-screen bg-slate-900">
         <div className="container mx-auto w-8/12 py-36">
           <h1 className="font-sans text-4xl font-extrabold text-white">
             About me

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { format } from "date-fns";
 
 import { BlogFrontmatter, InjectedMeta } from "../lib/frontmatters";
 
@@ -28,15 +29,27 @@ const BlogCard = ({ post }: BlogCardProps) => {
           <p className="text-sm text-gray-200">{post.description}</p>
         </div>
 
-        <div className="flex justify-end space-x-2 rounded-lg py-5 px-5 text-white">
-          {post.tags.split(",").map((tag: string) => (
-            <span
-              className="rounded-full bg-green-500 px-2 py-1 text-sm"
-              key={tag}
-            >
-              #{tag}
-            </span>
-          ))}
+        <div className="flex items-center rounded-lg py-5 px-5 text-white">
+          <div className="w-6/12">
+            <p className="text-sm">
+              <span className="italic text-gray-300">
+                {format(
+                  new Date(post.lastUpdated ?? post.publishedAt),
+                  "MMMM dd, yyyy"
+                )}
+              </span>
+            </p>
+          </div>
+          <div className="w-6/12 space-x-2 text-right">
+            {post.tags.split(",").map((tag: string) => (
+              <span
+                className="rounded-full bg-green-500 px-2 py-1 text-sm"
+                key={tag}
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
         </div>
       </article>
     </Link>

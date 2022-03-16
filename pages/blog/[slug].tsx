@@ -11,18 +11,18 @@ export default function BlogSlug({ code, frontmatter }: SingleBlogPageProps) {
   const Component = useMemo(() => getMDXComponent(code), [code]);
 
   return (
-    <>
+    <div className="bg-slate-900">
       <div className="container mx-auto flex max-w-6xl">
         <div className="mx-auto my-32 flex max-w-4xl flex-col space-y-10 px-5">
           <div className="flex flex-col space-y-7">
-            <h2 className="text-6xl font-black text-gray-800">
+            <h2 className="text-6xl font-black text-white">
               {frontmatter.title}
             </h2>
             <div className="flex items-center space-x-3">
-              <p className="rounded-full bg-gray-100 px-3 py-1 text-sm text-purple-500">
+              <p className="rounded-full bg-green-500 px-3 py-1 text-sm text-slate-900">
                 {frontmatter.readingTime.text}
               </p>
-              <p className="rounded-full bg-gray-100 px-3 py-1 text-sm text-purple-500">
+              <p className="rounded-full bg-green-500 px-3 py-1 text-sm text-slate-900">
                 Date : {frontmatter.publishedAt}
               </p>
             </div>
@@ -36,12 +36,12 @@ export default function BlogSlug({ code, frontmatter }: SingleBlogPageProps) {
               />
             </div>
           </div>
-          <article className="prose flex flex-col">
+          <article className="prose flex flex-col prose-headings:text-white prose-p:text-white">
             <Component />
           </article>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

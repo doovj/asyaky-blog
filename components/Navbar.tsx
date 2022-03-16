@@ -9,16 +9,15 @@ const Navbar = () => {
   return (
     <>
       <div
-        className={`fixed top-0 left-0 right-0 z-10 bg-slate-900 transition-all`}
+        className={`fixed top-0 left-0 right-0 z-10 bg-slate-900 bg-opacity-90`}
       >
         <div className="container mx-auto py-6">
           <div className="flex">
             <div className="hidden lg:block lg:w-10/12">
               <ul className="flex space-x-6">
                 <NavItem title="Home" href="/" />
-                <NavItem title="Blog" href="#blog" />
-                <NavItem title="Portfolio" href="#portfolio" />
-                <NavItem title="Contact" href="#contact" />
+                <NavItem title="Blog" href="/blog" />
+                <NavItem title="Portfolio" href="/projects" />
                 <NavItem title="About" href="/about" />
               </ul>
             </div>

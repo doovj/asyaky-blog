@@ -40,7 +40,6 @@ const Home = ({
       </section>
 
       <section className="container mx-auto flex flex-col space-y-7 px-5">
-        {/* blog section */}
         <div className="rounded border-l-4 border-green-500 px-3 text-white">
           <h5 className="font-sans text-4xl font-bold leading-none tracking-tight">
             Featured Posts
@@ -54,22 +53,35 @@ const Home = ({
             <BlogCard key={post.slug} post={post} />
           ))}
         </div>
+        <div className="container px-8 text-right">
+          <Link href="/blog">
+            <a className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500">
+              More posts &#8594;
+            </a>
+          </Link>
+        </div>
       </section>
 
       <section className="container mx-auto flex flex-col space-y-7 px-5 pt-20">
-        {/* project section */}
         <div className="rounded border-l-4 border-green-500 px-3 text-white">
           <h5 className="font-sans text-4xl font-bold leading-none tracking-tight">
             Featured Projects
           </h5>
         </div>
         <p className="text-xl text-gray-200">
-          Writing about web development, technology, and everything in between.
+          Some projects that I&apos;m proud of.
         </p>
-        <div className="grid grid-cols-1 gap-4 rounded-xl p-3 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 rounded-xl p-3 md:grid-cols-2">
           {featuredProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
+        </div>
+        <div className="container px-8 text-right">
+          <Link href="/projects">
+            <a className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500">
+              More projects &#8594;
+            </a>
+          </Link>
         </div>
       </section>
     </div>
@@ -81,15 +93,11 @@ export async function getStaticProps() {
   const projects = await getAllFilesFrontmatter("projects");
 
   const featuredPosts = getFeatured(blogs, [
-    "hello-world3",
-    "hello-world2",
     "hello-world",
+    "dummy-post-1",
+    "dummy-post-2",
   ]);
-  const featuredProjects = getFeatured(projects, [
-    "allsunday",
-    "pelayansunda",
-    "disperkimjabar",
-  ]);
+  const featuredProjects = getFeatured(projects, ["allsunday", "pelayansunda"]);
 
   return {
     props: { featuredPosts, featuredProjects },

@@ -17,7 +17,7 @@ const Tooltip = ({ content, children, className }: TooltipTextProps) => {
         <div
           className={clsx(
             className,
-            "inline-block w-96 rounded-md bg-black p-3 text-gray-200 shadow-md",
+            "inline-block rounded-md bg-black p-3 text-gray-200 shadow-md",
             "border border-gray-600"
           )}
         >
