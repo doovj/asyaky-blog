@@ -6,16 +6,18 @@ const About = () => {
   const [isSelected, setIsSelected] = React.useState<boolean>(false);
   return (
     <>
-      <div className="h-screen bg-slate-900">
-        <div className="container mx-auto w-8/12 py-36">
-          <h1 className="font-sans text-4xl font-extrabold text-white">
-            About me
-          </h1>
-          <div className="mt-5 flex">
-            <div className="w-3/12">
+      <div className="min-h-screen bg-slate-900">
+        <div className="container mx-auto w-11/12 py-36 px-4 md:px-0 lg:w-8/12">
+          <div className="rounded border-l-4 border-green-500 px-3 text-white">
+            <h1 className="font-sans text-4xl font-bold leading-none tracking-tight">
+              About me
+            </h1>
+          </div>
+          <div className="mt-5 md:flex">
+            <div className="md:w-5/12 xl:w-3/12">
               <Image src="/avatar.png" alt="avatar" width={300} height={300} />
             </div>
-            <div className="w-9/12">
+            <div className="md:w-7/12 xl:w-9/12">
               <p className="font-sans text-xl text-white text-opacity-95">
                 Since beginning my journey nearly 5 years ago, I&apos;ve done
                 remote work for agencies and collaborated with talented people

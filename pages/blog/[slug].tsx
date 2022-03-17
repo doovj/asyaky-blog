@@ -1,8 +1,9 @@
 import { useMemo } from "react";
-import Image from "next/image";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { getFiles, getFileBySlug } from "../../lib/mdx";
 import { getMDXComponent } from "mdx-bundler/client";
+import { format } from "date-fns";
+import Gambar from "../../components/Gambar";
 
 import { BlogType } from "../../lib/frontmatters";
 type SingleBlogPageProps = BlogType;
@@ -23,15 +24,18 @@ export default function BlogSlug({ code, frontmatter }: SingleBlogPageProps) {
                 {frontmatter.readingTime.text}
               </p>
               <p className="rounded-full bg-green-500 px-3 py-1 text-sm text-slate-900">
-                Date : {frontmatter.publishedAt}
+                Date :{" "}
+                {format(
+                  new Date(frontmatter.lastUpdated ?? frontmatter.publishedAt),
+                  "MMMM dd, yyyy"
+                )}
               </p>
             </div>
             <div className="overflow-hidden rounded-xl">
-              <Image
-                src={frontmatter.image}
+              <Gambar
+                url={frontmatter.image}
                 width={800}
                 height={533}
-                layout="responsive"
                 alt="cover image"
               />
             </div>

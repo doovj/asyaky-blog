@@ -17,7 +17,7 @@ const Techstack = () => {
           <tech.icon
             key={tech.id}
             className={clsx(
-              "w-8 md:h-10 md:w-10",
+              "h-10 w-10",
               "text-gray-200 hover:text-green-500",
               "transition-colors"
             )}

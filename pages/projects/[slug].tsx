@@ -1,11 +1,13 @@
 import { useMemo } from "react";
-import Image from "next/image";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { getFiles, getFileBySlug } from "../../lib/mdx";
 import { getMDXComponent } from "mdx-bundler/client";
+import { format } from "date-fns";
+import React from "react";
 
 import TechIcons, { TechListType } from "../../components/TechIcons";
 import { ProjectType } from "../../lib/frontmatters";
+import Gambar from "../../components/Gambar";
 
 export default function ProjectSlug({ code, frontmatter }: ProjectType) {
   const Component = useMemo(() => getMDXComponent(code), [code]);
@@ -20,18 +22,21 @@ export default function ProjectSlug({ code, frontmatter }: ProjectType) {
             </h2>
             <div className="flex items-center justify-between space-x-3">
               <p className="rounded-full bg-green-500 px-3 py-1 text-sm text-slate-900">
-                Date : {frontmatter.publishedAt}
+                Release Date :{" "}
+                {format(
+                  new Date(frontmatter.lastUpdated ?? frontmatter.publishedAt),
+                  "MMMM dd, yyyy"
+                )}
               </p>
               <TechIcons
                 techs={frontmatter.techs.split(",") as Array<TechListType>}
               />
             </div>
             <div className="overflow-hidden rounded-xl">
-              <Image
-                src={frontmatter.image}
+              <Gambar
+                url={frontmatter.image}
                 width={800}
                 height={533}
-                layout="responsive"
                 alt="cover image"
               />
             </div>
