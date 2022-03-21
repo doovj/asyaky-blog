@@ -42,8 +42,6 @@ const stacks = [
         >
           Next.js
         </a>
-        , currently my go-to framework because of the static generation, dynamic
-        paths, and built-in api.
       </>
     ),
   },
@@ -60,8 +58,6 @@ const stacks = [
         >
           React
         </a>
-        , first frontend framework that I learned, great if you are making an
-        authenticated website.
       </>
     ),
   },
@@ -78,8 +74,6 @@ const stacks = [
         >
           TypeScript
         </a>
-        , finally jumping on this one, I love the experience! Check out my
-        starter template using Next.js, Tailwind CSS, and TypeScript
       </>
     ),
   },
@@ -95,8 +89,7 @@ const stacks = [
           href="https://tailwindcss.com/"
         >
           Tailwind CSS
-        </a>{" "}
-        is awesome, I have never achieved this much reusability.
+        </a>
       </>
     ),
   },

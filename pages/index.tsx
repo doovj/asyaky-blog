@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import BlogCard from "../components/BlogCard";
 import ProjectCard from "../components/ProjectCard";
 import Link from "next/link";
+import Image from "next/image";
 
 const Home = ({
   featuredPosts,
@@ -62,7 +63,7 @@ const Home = ({
       <section ref={refHeader}>
         <div className="flex h-screen items-center">
           <div className="container mx-auto items-center">
-            <div className="w-full px-8 md:w-10/12 md:pl-28 lg:w-9/12">
+            <div className="w-full px-8 md:w-10/12 md:pl-28 md:pr-0 lg:w-9/12">
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={itemOne}
@@ -84,9 +85,18 @@ const Home = ({
                 animate={itemThree}
               >
                 <p className="mt-5 font-mono text-xl text-white text-opacity-80 2xl:text-3xl">
-                  I work with React Ecosystem, and write to teach people how to
-                  rebuild and redefine fundamental concepts through mental
-                  models.
+                  <span>I&apos;m a software engineer based in Indonesia (</span>
+                  <Image
+                    src="/flag_of_indonesia.svg"
+                    alt="Flag of Indonesia"
+                    width={25}
+                    height={15}
+                  />
+                  <span>
+                    ) who works mainly on web-based apps. This blog is for me to
+                    write about things I&apos;ve learned in my career that I
+                    consider interesting.
+                  </span>
                 </p>
               </motion.div>
 
@@ -95,9 +105,11 @@ const Home = ({
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={buttonOne}
                 >
-                  <button className="mr-3 rounded border border-white bg-transparent py-2 px-4 font-mono font-semibold text-green-500 transition-all hover:border-transparent hover:bg-white hover:text-slate-900 2xl:text-2xl">
-                    Resume
-                  </button>
+                  <Link href="/projects" passHref>
+                    <button className="mr-3 rounded border border-white bg-transparent py-2 px-4 font-mono font-semibold text-green-500 transition-all hover:border-transparent hover:bg-white hover:text-slate-900 2xl:text-2xl">
+                      Portfolio
+                    </button>
+                  </Link>
                 </motion.div>
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -105,7 +117,7 @@ const Home = ({
                 >
                   <Link href="/about" passHref>
                     <button className="rounded border border-white bg-transparent py-2 px-4 font-mono font-semibold text-green-500 transition-all hover:border-transparent hover:bg-white hover:text-slate-900 2xl:text-2xl">
-                      More about me -&gt;
+                      More about me
                     </button>
                   </Link>
                 </motion.div>
@@ -122,7 +134,8 @@ const Home = ({
           </h5>
         </div>
         <p className="text-xl text-gray-200">
-          Writing about web development, technology, and everything in between.
+          Writing about ideas and interesting things I&apos;ve learned in my
+          career.
         </p>
         <div className="grid grid-cols-1 gap-4 rounded-xl md:p-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-2">
           {featuredPosts.map((post) => (
@@ -132,7 +145,7 @@ const Home = ({
         <div className="container px-8 text-right">
           <Link href="/blog">
             <a className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500">
-              More posts &#8594;
+              Show more posts &#8594;
             </a>
           </Link>
         </div>
@@ -144,9 +157,7 @@ const Home = ({
             Featured Projects
           </h5>
         </div>
-        <p className="text-xl text-gray-200">
-          Some projects that I&apos;m proud of.
-        </p>
+        <p className="text-xl text-gray-200">Some projects that I worked on.</p>
         <div className="grid grid-cols-1 gap-4 rounded-xl md:grid-cols-2 md:p-3">
           {featuredProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
@@ -155,7 +166,7 @@ const Home = ({
         <div className="container px-8 text-right">
           <Link href="/projects">
             <a className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500">
-              More projects &#8594;
+              Show all projects &#8594;
             </a>
           </Link>
         </div>
@@ -170,10 +181,13 @@ export async function getStaticProps() {
 
   const featuredPosts = getFeatured(blogs, [
     "hello-world",
-    "dummy-post-1",
     "dummy-post-2",
+    "dummy-post-1",
   ]);
-  const featuredProjects = getFeatured(projects, ["allsunday", "pelayansunda"]);
+  const featuredProjects = getFeatured(projects, [
+    "disperkimjabar",
+    "allsunday",
+  ]);
 
   return {
     props: { featuredPosts, featuredProjects },

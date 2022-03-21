@@ -4,6 +4,7 @@ import { getFiles, getFileBySlug } from "../../lib/mdx";
 import { getMDXComponent } from "mdx-bundler/client";
 import { format } from "date-fns";
 import Gambar from "../../components/Gambar";
+import clsx from "clsx";
 
 import { BlogType } from "../../lib/frontmatters";
 type SingleBlogPageProps = BlogType;
@@ -13,8 +14,8 @@ export default function BlogSlug({ code, frontmatter }: SingleBlogPageProps) {
 
   return (
     <div className="bg-slate-900">
-      <div className="container mx-auto flex max-w-6xl">
-        <div className="mx-auto my-32 flex max-w-4xl flex-col space-y-10 px-5">
+      <div className="container mx-auto flex">
+        <div className="mx-auto my-32 flex max-w-2xl flex-col space-y-10 px-5">
           <div className="flex flex-col space-y-7">
             <h2 className="text-6xl font-black text-white">
               {frontmatter.title}
@@ -40,7 +41,13 @@ export default function BlogSlug({ code, frontmatter }: SingleBlogPageProps) {
               />
             </div>
           </div>
-          <article className="prose flex flex-col prose-headings:text-white prose-p:text-white">
+          <article
+            className={clsx(
+              "prose prose-headings:text-white prose-p:text-white prose-blockquote:border-green-500 prose-li:text-white",
+              "prose-a:text-green-500 prose-a:no-underline prose-a:transition-all hover:prose-a:text-white hover:prose-a:underline",
+              "flex flex-col"
+            )}
+          >
             <Component />
           </article>
         </div>

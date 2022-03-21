@@ -1,12 +1,40 @@
 ---
-title: "All Sunday"
-description: "Website official All Sunday"
-category: "landing page"
+title: "Official Website of All Sunday"
+description: "Official website of All Sunday"
+category: "website"
 publishedAt: "2022-02-01"
-image: "/blog/hello_world.jpg"
+image: "/projects/allsunday/cover_image.jpeg"
+links: "allsunday.vercel.app"
 techs: "nextjs,react,tailwindcss"
 ---
 
-## All Sunday
+## Introduction
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+At the middle of January 2022, me and two of my friends are planning to make a company named All Sunday that dabbles in Event Photography and Digital Invitation for wedding. While one of my friend is looking for an Event Organizer who's willing to cooperate with us, me and the other friend decided to make a prototype of the company website. He designed the website, and I sliced it to a web page. You can find it at [allsunday.vercel.app](https://allsunday.vercel.app).
+
+## What's the problem?
+
+Well, at first the website is planned to only be a simple page to showcase the company's profile and portfolio. But, after some discussions we also wanted to add a Diary/Blog in the future. To sum up, we need a simple website that can be used not only to display information but also
+
+## Goals
+
+1. A simple website that display information such as company profile and portfolio
+2. The websited needs to be interactive and looks minimalist
+3. The website needs to have blogging feature to publish news related to the company
+
+## How I solved the problems
+
+Like I said before, it's a simple website that has blogging feature so I don't see the need to add Content Management System like Wordpress. We also wanted it to be lightweight. There were two options we considered using to write and publish articles :
+
+1. Headless CMS
+2. Markdown
+
+Since it's only a prototype and we haven't decided what kind of articles we will publish and how often we publish articles, so I decided to use Markdown because I think it was easier to setup and it's 100% free. The result of page using markdown is something like you're reading right now. Yes, I made this post by using markdown (MDX)
+
+As for building the website itself, I decided to use React framework, or Next.js to be exact, to fulfill the requirements of being interactive. It's something that I always wanted to get my hands on, and thanks to this project, I finally had an opportunity to learn and use it. And this was also the first time I used CSS framework other than Bootstrap. I used TailwindCSS and it's AWESOME.
+
+Finally, after the website is done I integrated MDX to the project. I used [MDX-bundler](https://github.com/kentcdodds/mdx-bundler) by Kent C. Doods because it allows me to use import statement on the MDX file. This is a great feature in case a post has a unique component that is not being used in other posts.
+
+## Lessons learned
+
+This is my first project using Next.JS and TailwindCSS. I learned a lot by building this project! The lessons I learned are applied to building this website that you're currently reading. You can checkout the website at [allsunday.vercel.app](https://allsunday.vercel.app).

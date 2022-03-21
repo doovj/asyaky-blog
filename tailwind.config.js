@@ -7,7 +7,6 @@ module.exports = {
     extend: {
       fontFamily: {
         fredoka: ["Fredoka"],
-        roboto: ["Roboto"],
         yanone: ["Yanone Kaffeesatz"],
       },
     },

@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import { SiLinkedin, SiGithub } from "react-icons/si";
+import { SiLinkedin, SiGithub, SiTwitter } from "react-icons/si";
 
 const Footer = () => {
   return (
@@ -30,6 +30,21 @@ const Footer = () => {
                 href="https://github.com/doovj"
               >
                 <SiGithub
+                  className={clsx(
+                    "h-10 w-8",
+                    "text-gray-200 hover:text-green-500",
+                    "transition-colors"
+                  )}
+                />
+              </a>
+            </li>
+            <li>
+              <a
+                target="_blank"
+                rel="noreferrer noopener"
+                href="https://twitter.com/syakyy"
+              >
+                <SiTwitter
                   className={clsx(
                     "h-10 w-8",
                     "text-gray-200 hover:text-green-500",
