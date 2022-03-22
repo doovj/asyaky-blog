@@ -135,7 +135,7 @@ const Home = ({
         </div>
         <p className="text-xl text-gray-200">
           Writing about ideas and interesting things I&apos;ve learned in
-          software development, technologies, and everything in between.
+          software development
         </p>
         <div className="grid grid-cols-1 gap-4 rounded-xl md:p-3 lg:grid-cols-2 xl:grid-cols-3">
           {featuredPosts.map((post) => (
