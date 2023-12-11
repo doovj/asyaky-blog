@@ -54,7 +54,7 @@ const Navbar = () => {
                   <a
                     target="_blank"
                     rel="noreferrer noopener"
-                    href="https://twitter.com/syakyy"
+                    href="https://twitter.com/widy_code"
                   >
                     <SiTwitter
                       className={clsx(
