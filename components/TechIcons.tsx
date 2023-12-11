@@ -13,6 +13,7 @@ import {
   SiLaravel,
   SiVuedotjs,
   SiBootstrap,
+  SiStrapi,
   SiWordpress,
 } from "react-icons/si";
 
@@ -88,6 +89,10 @@ const techList = {
   laravel: {
     icon: SiLaravel,
     name: "Laravel",
+  },
+  strapi: {
+    icon: SiStrapi,
+    name: "Strapi",
   },
   vue: {
     icon: SiVuedotjs,
