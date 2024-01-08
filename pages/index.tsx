@@ -184,10 +184,7 @@ export async function getStaticProps() {
     "dummy-post-2",
     "dummy-post-1",
   ]);
-  const featuredProjects = getFeatured(projects, [
-    "disperkimjabar",
-    "allsunday",
-  ]);
+  const featuredProjects = getFeatured(projects, ["siperjadin", "allsunday"]);
 
   return {
     props: { featuredPosts, featuredProjects },
