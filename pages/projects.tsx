@@ -15,7 +15,7 @@ const projects = ({
             Portfolio
           </h5>
         </div>
-        <p className="text-xl text-gray-200">Showcase of all my works.</p>
+        <p className="text-xl text-gray-200">Showcase of some of my works.</p>
         <div className="grid grid-cols-1 gap-4 rounded-xl md:grid-cols-2 md:p-3">
           {posts.map((project) => (
             <ProjectCard key={project.slug} project={project} />
