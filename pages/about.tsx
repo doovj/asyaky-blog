@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Seo from "../components/Seo";
 import Techstack from "../components/Techstack";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -46,6 +47,11 @@ const About = () => {
   });
   return (
     <>
+      <Seo
+        title="About"
+        description="About Muhammad Sidik Asyaky, a software engineer based in Bandung, Indonesia: skills, experience, and favorite tech stack."
+        path="/about"
+      />
       <div className="min-h-screen bg-slate-900">
         <div
           className="container mx-auto w-11/12 px-4 py-36 md:px-0 lg:w-8/12"

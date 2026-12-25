@@ -5,6 +5,7 @@ import { useInView } from "react-intersection-observer";
 import { useEffect } from "react";
 import BlogCard from "../components/BlogCard";
 import ProjectCard from "../components/ProjectCard";
+import Seo from "../components/Seo";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -60,6 +61,10 @@ const Home = ({
   });
   return (
     <div className="bg-slate-900">
+      <Seo
+        description="Personal website of Muhammad Sidik Asyaky, a software engineer based in Indonesia who works mainly on web-based apps."
+        path="/"
+      />
       <section ref={refHeader}>
         <div className="flex h-screen items-center">
           <div className="container mx-auto items-center">

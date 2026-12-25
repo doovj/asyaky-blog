@@ -3,6 +3,7 @@ import { GetStaticPaths, GetStaticProps } from "next";
 import { getFiles, getFileBySlug } from "../../lib/mdx";
 import { getMDXComponent } from "mdx-bundler/client";
 import { format } from "date-fns";
+import Seo from "../../components/Seo";
 import Gambar from "../../components/Gambar";
 import clsx from "clsx";
 
@@ -14,6 +15,13 @@ export default function BlogSlug({ code, frontmatter }: SingleBlogPageProps) {
 
   return (
     <div className="bg-slate-900">
+      <Seo
+        title={frontmatter.title}
+        description={frontmatter.description}
+        path={`/blog/${frontmatter.slug}`}
+        image={frontmatter.image}
+        article={frontmatter}
+      />
       <div className="container mx-auto flex">
         <div className="mx-auto my-32 flex max-w-2xl flex-col space-y-10 px-5">
           <div className="flex flex-col space-y-7">

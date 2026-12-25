@@ -9,6 +9,7 @@ import MDXComponents from "../../components/MDXcomponents";
 
 import TechIcons, { TechListType } from "../../components/TechIcons";
 import { ProjectType } from "../../lib/frontmatters";
+import Seo from "../../components/Seo";
 import Gambar from "../../components/Gambar";
 
 export default function ProjectSlug({ code, frontmatter }: ProjectType) {
@@ -16,6 +17,13 @@ export default function ProjectSlug({ code, frontmatter }: ProjectType) {
 
   return (
     <div className="bg-slate-900">
+      <Seo
+        title={frontmatter.title}
+        description={frontmatter.description}
+        path={`/projects/${frontmatter.slug}`}
+        image={frontmatter.image}
+        article={frontmatter}
+      />
       <div className="container mx-auto flex">
         <div className="mx-auto my-32 flex max-w-2xl flex-col space-y-10 px-5">
           <div className="flex flex-col space-y-7">

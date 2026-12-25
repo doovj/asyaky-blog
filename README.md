@@ -13,6 +13,14 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
 
+## Site URL
+
+Canonical links and social preview images need the absolute site URL. On Vercel the production domain is detected automatically. Elsewhere, set it at build time:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://example.com npm run build
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

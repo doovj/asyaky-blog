@@ -15,6 +15,7 @@ class MyDocument extends Document {
   render() {
     return (
       <Html
+        lang="en"
         data-scroll-behavior="smooth"
         className="scroll-smooth"
         style={{ scrollBehavior: "smooth" }}
