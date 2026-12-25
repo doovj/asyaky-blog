@@ -48,7 +48,7 @@ const About = () => {
     <>
       <div className="min-h-screen bg-slate-900">
         <div
-          className="container mx-auto w-11/12 py-36 px-4 md:px-0 lg:w-8/12"
+          className="container mx-auto w-11/12 px-4 py-36 md:px-0 lg:w-8/12"
           ref={refAbout}
         >
           <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={itemOne}>

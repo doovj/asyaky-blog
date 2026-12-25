@@ -11,16 +11,16 @@ type BlogCardProps = {
 
 const BlogCard = ({ post }: BlogCardProps) => {
   return (
-    <Link href={`/blog/${post.slug}`} passHref>
-      <article className="flex flex-col space-y-5 rounded-xl border-2 border-gray-800 bg-slate-900 shadow-lg transition-all hover:scale-105 hover:cursor-pointer">
+    <Link href={`/blog/${post.slug}`} className="block">
+      <article className="flex h-full flex-col space-y-5 rounded-xl border-2 border-gray-800 bg-slate-900 shadow-lg transition-all hover:scale-105 hover:cursor-pointer">
         <div className="overflow-hidden rounded-t-xl">
           <Image
             src={post.image}
             width={800}
             height={300}
-            layout="responsive"
+            sizes="(min-width: 1280px) 33vw, (min-width: 1024px) 50vw, 100vw"
             alt="cover image"
-            objectFit="cover"
+            className="aspect-[8/3] w-full object-cover"
           />
         </div>
 
@@ -29,7 +29,7 @@ const BlogCard = ({ post }: BlogCardProps) => {
           <p className="text-sm text-gray-200">{post.description}</p>
         </div>
 
-        <div className="flex items-center rounded-lg py-5 px-5 text-white">
+        <div className="flex items-center rounded-lg px-5 py-5 text-white">
           <div className="w-6/12">
             <p className="text-sm">
               <span className="italic text-gray-300">

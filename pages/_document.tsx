@@ -14,7 +14,11 @@ class MyDocument extends Document {
   }
   render() {
     return (
-      <Html className="scroll-smooth" style={{ scrollBehavior: "smooth" }}>
+      <Html
+        data-scroll-behavior="smooth"
+        className="scroll-smooth"
+        style={{ scrollBehavior: "smooth" }}
+      >
         <Head>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" />

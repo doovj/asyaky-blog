@@ -21,7 +21,7 @@ export async function getFileBySlug(type: ContentType, slug: string) {
 
   const { code, frontmatter } = await bundleMDX({
     source: source,
-    xdmOptions(options) {
+    mdxOptions(options) {
       options.remarkPlugins = [...(options?.remarkPlugins ?? []), remarkGfm];
       options.rehypePlugins = [
         ...(options?.rehypePlugins ?? []),

@@ -1,6 +1,5 @@
 import "../styles/globals.css";
 import type { AppProps } from "next/app";
-import "react-tippy/dist/tippy.css";
 import Head from "next/head";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";

@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
-import { SiLinkedin, SiGithub, SiTwitter } from "react-icons/si";
+import { FaLinkedin, FaTwitter } from "react-icons/fa";
+import { SiGithub } from "react-icons/si";
 
 const Footer = () => {
   return (
@@ -14,7 +15,7 @@ const Footer = () => {
                 rel="noreferrer noopener"
                 href="https://www.linkedin.com/in/muhammad-asyaky/"
               >
-                <SiLinkedin
+                <FaLinkedin
                   className={clsx(
                     "h-10 w-8",
                     "text-gray-200 hover:text-green-500",
@@ -44,7 +45,7 @@ const Footer = () => {
                 rel="noreferrer noopener"
                 href="https://twitter.com/syakyy"
               >
-                <SiTwitter
+                <FaTwitter
                   className={clsx(
                     "h-10 w-8",
                     "text-gray-200 hover:text-green-500",

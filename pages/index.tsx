@@ -91,6 +91,7 @@ const Home = ({
                     alt="Flag of Indonesia"
                     width={25}
                     height={15}
+                    className="inline-block h-[15px] w-[25px] align-baseline"
                   />
                   <span>
                     ) who works mainly on web-based apps. This blog is for me to
@@ -105,20 +106,22 @@ const Home = ({
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={buttonOne}
                 >
-                  <Link href="/projects" passHref>
-                    <button className="mr-3 rounded border border-white bg-transparent py-2 px-4 font-mono font-semibold text-green-500 transition-all hover:border-transparent hover:bg-white hover:text-slate-900 2xl:text-2xl">
-                      Portfolio
-                    </button>
+                  <Link
+                    href="/projects"
+                    className="mr-3 inline-block rounded border border-white bg-transparent px-4 py-2 font-mono font-semibold text-green-500 transition-all hover:border-transparent hover:bg-white hover:text-slate-900 2xl:text-2xl"
+                  >
+                    Portfolio
                   </Link>
                 </motion.div>
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={buttonTwo}
                 >
-                  <Link href="/about" passHref>
-                    <button className="rounded border border-white bg-transparent py-2 px-4 font-mono font-semibold text-green-500 transition-all hover:border-transparent hover:bg-white hover:text-slate-900 2xl:text-2xl">
-                      More about me
-                    </button>
+                  <Link
+                    href="/about"
+                    className="inline-block rounded border border-white bg-transparent px-4 py-2 font-mono font-semibold text-green-500 transition-all hover:border-transparent hover:bg-white hover:text-slate-900 2xl:text-2xl"
+                  >
+                    More about me
                   </Link>
                 </motion.div>
               </div>
@@ -143,10 +146,11 @@ const Home = ({
           ))}
         </div>
         <div className="container px-8 text-right">
-          <Link href="/blog">
-            <a className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500">
-              Show more posts &#8594;
-            </a>
+          <Link
+            href="/blog"
+            className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500"
+          >
+            Show more posts &#8594;
           </Link>
         </div>
       </section>
@@ -164,10 +168,11 @@ const Home = ({
           ))}
         </div>
         <div className="container px-8 text-right">
-          <Link href="/projects">
-            <a className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500">
-              Show all projects &#8594;
-            </a>
+          <Link
+            href="/projects"
+            className="font-sans font-semibold text-green-500 hover:underline hover:decoration-green-500"
+          >
+            Show all projects &#8594;
           </Link>
         </div>
       </section>

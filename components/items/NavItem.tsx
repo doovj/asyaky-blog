@@ -20,10 +20,11 @@ const NavItem = ({ title, href }: NavProps) => {
         "transition-all hover:border-b-2 hover:border-green-500"
       )}
     >
-      <Link href={href} passHref>
-        <a className={clsx("cursor-pointer font-fredoka text-lg text-white")}>
-          {title}
-        </a>
+      <Link
+        href={href}
+        className="cursor-pointer font-fredoka text-lg text-white"
+      >
+        {title}
       </Link>
     </li>
   );

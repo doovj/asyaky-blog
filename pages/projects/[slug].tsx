@@ -50,6 +50,8 @@ export default function ProjectSlug({ code, frontmatter }: ProjectType) {
               "flex flex-col"
             )}
           >
+            {/* Memoized on `code`, so the component identity is stable. */}
+            {/* eslint-disable-next-line react-hooks/static-components */}
             <Component components={{ ...MDXComponents }} />
           </article>
           <div>

@@ -1,13 +1,14 @@
-import Lightbox from "react-image-lightbox";
+import Lightbox from "yet-another-react-lightbox";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import Image from "next/image";
 import clsx from "clsx";
 import React from "react";
-import "react-image-lightbox/style.css";
+import "yet-another-react-lightbox/styles.css";
 
 type Gambar = {
   url: string;
-  height: string | number;
-  width: string | number;
+  height: number;
+  width: number;
   alt: string;
   title?: string;
   className?: string;
@@ -44,14 +45,20 @@ const Gambar = ({
           src={url}
           alt={alt}
           title={title || alt}
-          layout="responsive"
+          sizes="(min-width: 672px) 672px, 100vw"
+          style={{ aspectRatio: `${width} / ${height}` }}
           onClick={() => setIsOpen(true)}
-          className="hover:cursor-pointer"
+          className="w-full hover:cursor-pointer"
         />
       </div>
-      {isOpen && (
-        <Lightbox mainSrc={url} onCloseRequest={() => setIsOpen(false)} />
-      )}
+      <Lightbox
+        open={isOpen}
+        close={() => setIsOpen(false)}
+        slides={[{ src: url, alt }]}
+        plugins={[Zoom]}
+        carousel={{ finite: true }}
+        render={{ buttonPrev: () => null, buttonNext: () => null }}
+      />
     </figure>
   );
 };

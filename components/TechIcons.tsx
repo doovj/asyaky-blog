@@ -34,11 +34,11 @@ export default function TechIcons({ className, techs }: TechIconsProps) {
         const current = techList[tech];
 
         return (
-          <Tooltip key={current.name} content={<p>{current.name}</p>}>
-            <li className="text-3xl text-gray-200">
+          <li key={current.name} className="text-3xl text-gray-200">
+            <Tooltip content={<p>{current.name}</p>}>
               <current.icon />
-            </li>
-          </Tooltip>
+            </Tooltip>
+          </li>
         );
       })}
     </ul>

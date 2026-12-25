@@ -1,6 +1,18 @@
 import clsx from "clsx";
 import * as React from "react";
-import { Tooltip as TippyTooltip } from "react-tippy";
+import {
+  autoUpdate,
+  flip,
+  FloatingPortal,
+  offset,
+  safePolygon,
+  shift,
+  useDismiss,
+  useFloating,
+  useHover,
+  useInteractions,
+  useRole,
+} from "@floating-ui/react";
 
 type TooltipTextProps = {
   content?: React.ReactNode;
@@ -9,24 +21,50 @@ type TooltipTextProps = {
 };
 
 const Tooltip = ({ content, children, className }: TooltipTextProps) => {
+  const [isOpen, setIsOpen] = React.useState(false);
+  const { refs, floatingStyles, context } = useFloating({
+    open: isOpen,
+    onOpenChange: setIsOpen,
+    placement: "top",
+    middleware: [offset(10), flip(), shift({ padding: 8 })],
+    whileElementsMounted: autoUpdate,
+  });
+
+  const { setReference, setFloating } = refs;
+
+  // safePolygon keeps the tooltip open while the cursor moves into it,
+  // so links inside the content stay clickable.
+  const hover = useHover(context, { handleClose: safePolygon() });
+  const dismiss = useDismiss(context);
+  const role = useRole(context, { role: "tooltip" });
+  const { getReferenceProps, getFloatingProps } = useInteractions([
+    hover,
+    dismiss,
+    role,
+  ]);
+
   return (
-    <TippyTooltip
-      trigger="mouseenter"
-      interactive
-      html={
-        <div
-          className={clsx(
-            className,
-            "inline-block rounded-md bg-black p-3 text-gray-200 shadow-md",
-            "border border-gray-600"
-          )}
-        >
-          {content}
-        </div>
-      }
-    >
-      {children}
-    </TippyTooltip>
+    <>
+      <span ref={setReference} className="inline-flex" {...getReferenceProps()}>
+        {children}
+      </span>
+      {isOpen && (
+        <FloatingPortal>
+          <div
+            ref={setFloating}
+            style={floatingStyles}
+            className={clsx(
+              className,
+              "z-20 rounded-md bg-black p-3 text-gray-200 shadow-md",
+              "border border-gray-600"
+            )}
+            {...getFloatingProps()}
+          >
+            {content}
+          </div>
+        </FloatingPortal>
+      )}
+    </>
   );
 };
 

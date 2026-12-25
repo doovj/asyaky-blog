@@ -1,12 +1,13 @@
 import NavItem from "./items/NavItem";
 import clsx from "clsx";
-import { SiLinkedin, SiGithub, SiTwitter } from "react-icons/si";
+import { FaLinkedin, FaTwitter } from "react-icons/fa";
+import { SiGithub } from "react-icons/si";
 
 const Navbar = () => {
   return (
     <>
       <div
-        className={`fixed top-0 left-0 right-0 z-10 bg-slate-900 bg-opacity-90`}
+        className={`fixed left-0 right-0 top-0 z-10 bg-slate-900 bg-opacity-90`}
       >
         <div className="container mx-auto py-6 md:px-10">
           <div className="md:flex">
@@ -26,7 +27,7 @@ const Navbar = () => {
                     rel="noreferrer noopener"
                     href="https://www.linkedin.com/in/muhammad-asyaky/"
                   >
-                    <SiLinkedin
+                    <FaLinkedin
                       className={clsx(
                         "h-10 w-8",
                         "text-gray-200 hover:text-green-500",
@@ -56,7 +57,7 @@ const Navbar = () => {
                     rel="noreferrer noopener"
                     href="https://twitter.com/widy_code"
                   >
-                    <SiTwitter
+                    <FaTwitter
                       className={clsx(
                         "h-10 w-8",
                         "text-gray-200 hover:text-green-500",

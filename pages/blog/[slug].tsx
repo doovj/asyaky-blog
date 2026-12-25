@@ -48,6 +48,8 @@ export default function BlogSlug({ code, frontmatter }: SingleBlogPageProps) {
               "flex flex-col"
             )}
           >
+            {/* Memoized on `code`, so the component identity is stable. */}
+            {/* eslint-disable-next-line react-hooks/static-components */}
             <Component />
           </article>
         </div>

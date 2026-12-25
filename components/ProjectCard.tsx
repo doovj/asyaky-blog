@@ -12,14 +12,14 @@ type ProjectCardProps = {
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <Link href={`/projects/${project.slug}`} passHref>
+    <Link href={`/projects/${project.slug}`} className="block">
       <article className="relative h-96 rounded-xl shadow-lg transition-all hover:cursor-pointer hover:border-4 hover:border-green-500">
         <Image
           src={project.image}
-          layout="fill"
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
           alt="cover image"
-          objectFit="cover"
-          className="rounded-xl"
+          className="rounded-xl object-cover"
         />
 
         <div className="container absolute flex h-full items-center overflow-hidden rounded-xl bg-gray-900 bg-opacity-80">
