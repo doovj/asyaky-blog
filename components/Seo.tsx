@@ -61,8 +61,6 @@ const Seo = ({ title, description, path, image, article }: SeoProps) => {
         name="twitter:card"
         content={image ? "summary_large_image" : "summary"}
       />
-      <meta name="twitter:site" content="@widy_code" />
-      <meta name="twitter:creator" content="@widy_code" />
     </Head>
   );
 };
