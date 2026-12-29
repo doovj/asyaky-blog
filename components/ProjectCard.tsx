@@ -5,6 +5,7 @@ import Link from "next/link";
 import TechIcons, { TechListType } from "./TechIcons";
 
 import { ProjectFrontmatter, InjectedMeta } from "../lib/frontmatters";
+import { asset } from "../lib/asset";
 
 type ProjectCardProps = {
   project: ProjectFrontmatter & InjectedMeta;
@@ -15,7 +16,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
     <Link href={`/projects/${project.slug}`} className="block">
       <article className="relative h-96 rounded-xl shadow-lg transition-all hover:cursor-pointer hover:border-4 hover:border-green-500">
         <Image
-          src={project.image}
+          src={asset(project.image)}
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
           alt="cover image"

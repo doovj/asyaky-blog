@@ -1,7 +1,9 @@
 import Head from "next/head";
 
 const SITE_NAME = "Muhammad Sidik Asyaky";
+// Includes the base path, if any.
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 type SeoProps = {
   /** Page title. Omit on the home page to use the site name. */
@@ -19,12 +21,18 @@ const Seo = ({ title, description, path, image, article }: SeoProps) => {
   const fullTitle = title
     ? `${title} | ${SITE_NAME}`
     : `${SITE_NAME} | Software Engineer`;
-  const url = SITE_URL && `${SITE_URL}${path === "/" ? "" : path}`;
-  // Covers can be several MB, so serve crawlers a resized version.
+  // The static export serves every page from a URL with a trailing slash.
+  const pagePath = path === "/" ? "" : path;
+  const url =
+    SITE_URL && `${SITE_URL}${pagePath}${IS_STATIC_EXPORT ? "/" : ""}`;
+  // Covers can be several MB, so serve crawlers a resized version where the
+  // image optimizer is available.
   const imageUrl =
     SITE_URL &&
     (image
-      ? `${SITE_URL}/_next/image?url=${encodeURIComponent(image)}&w=1200&q=75`
+      ? IS_STATIC_EXPORT
+        ? `${SITE_URL}${image}`
+        : `${SITE_URL}/_next/image?url=${encodeURIComponent(image)}&w=1200&q=75`
       : `${SITE_URL}/avatar.png`);
 
   return (

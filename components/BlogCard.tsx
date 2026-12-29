@@ -4,6 +4,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 
 import { BlogFrontmatter, InjectedMeta } from "../lib/frontmatters";
+import { asset } from "../lib/asset";
 
 type BlogCardProps = {
   post: BlogFrontmatter & InjectedMeta;
@@ -15,7 +16,7 @@ const BlogCard = ({ post }: BlogCardProps) => {
       <article className="flex h-full flex-col space-y-5 rounded-xl border-2 border-gray-800 bg-slate-900 shadow-lg transition-all hover:scale-105 hover:cursor-pointer">
         <div className="overflow-hidden rounded-t-xl">
           <Image
-            src={post.image}
+            src={asset(post.image)}
             width={800}
             height={300}
             sizes="(min-width: 1280px) 33vw, (min-width: 1024px) 50vw, 100vw"

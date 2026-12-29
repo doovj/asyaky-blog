@@ -21,6 +21,18 @@ Canonical links and social preview images need the absolute site URL. On Vercel 
 NEXT_PUBLIC_SITE_URL=https://example.com npm run build
 ```
 
+## Deploy on GitHub Pages
+
+Every push to `main` builds a static export and deploys it with [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Enable it once under **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site URL and base path are detected from the Pages settings, so a custom domain needs no code change.
+
+To build the same output locally into `out`:
+
+```bash
+STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH=/asyaky-blog npm run build
+```
+
+When adding an image or file from `public`, wrap its path in `asset()` from `lib/asset.ts` so it works under the base path. `Gambar` already does this.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -4,6 +4,7 @@ import Head from "next/head";
 import Layout from "../components/Layout";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { asset } from "../lib/asset";
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -13,21 +14,21 @@ function MyApp({ Component, pageProps }: AppProps) {
         <link
           rel="apple-touch-icon"
           sizes="180x180"
-          href="/favicon/apple-touch-icon.png"
+          href={asset("/favicon/apple-touch-icon.png")}
         />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon/favicon-32x32.png"
+          href={asset("/favicon/favicon-32x32.png")}
         />
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/favicon/favicon-16x16.png"
+          href={asset("/favicon/favicon-16x16.png")}
         />
-        <link rel="manifest" href="/favicon/site.webmanifest" />
+        <link rel="manifest" href={asset("/favicon/site.webmanifest")} />
       </Head>
       <Layout>
         <Navbar />

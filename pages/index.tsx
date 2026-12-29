@@ -8,6 +8,7 @@ import ProjectCard from "../components/ProjectCard";
 import Seo from "../components/Seo";
 import Link from "next/link";
 import Image from "next/image";
+import { asset } from "../lib/asset";
 
 const Home = ({
   featuredPosts,
@@ -92,7 +93,7 @@ const Home = ({
                 <p className="mt-5 font-mono text-xl text-white text-opacity-80 2xl:text-3xl">
                   <span>I&apos;m a software engineer based in Indonesia (</span>
                   <Image
-                    src="/flag_of_indonesia.svg"
+                    src={asset("/flag_of_indonesia.svg")}
                     alt="Flag of Indonesia"
                     width={25}
                     height={15}

@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { asset } from "../lib/asset";
 import Seo from "../components/Seo";
 import Techstack from "../components/Techstack";
 import { motion, useAnimation } from "framer-motion";
@@ -68,7 +69,7 @@ const About = () => {
             <div className="mt-5 md:flex md:items-center">
               <div className="md:w-5/12 xl:w-3/12">
                 <Image
-                  src="/avatar.png"
+                  src={asset("/avatar.png")}
                   alt="avatar"
                   width={300}
                   height={300}

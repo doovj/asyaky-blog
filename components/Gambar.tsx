@@ -5,6 +5,8 @@ import clsx from "clsx";
 import React from "react";
 import "yet-another-react-lightbox/styles.css";
 
+import { asset } from "../lib/asset";
+
 type Gambar = {
   url: string;
   height: number;
@@ -42,7 +44,7 @@ const Gambar = ({
         <Image
           width={width}
           height={height}
-          src={url}
+          src={asset(url)}
           alt={alt}
           title={title || alt}
           sizes="(min-width: 672px) 672px, 100vw"
@@ -54,7 +56,7 @@ const Gambar = ({
       <Lightbox
         open={isOpen}
         close={() => setIsOpen(false)}
-        slides={[{ src: url, alt }]}
+        slides={[{ src: asset(url), alt }]}
         plugins={[Zoom]}
         carousel={{ finite: true }}
         render={{ buttonPrev: () => null, buttonNext: () => null }}
